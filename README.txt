@@ -163,12 +163,61 @@ Pocao, Arma e Reliquia utilizarão herança.
 Aventureiro terá uma Mochila por composição.
 A interface Consumivel definirá o comportamento
 dos itens que podem ser consumidos.
+Conceitos utilizados:
+
+- Encapsulamento: atributos privados e métodos públicos.
+- Herança: Pocao, Arma e Reliquia herdam de Item.
+- Classe abstrata: Item define atributos e métodos comuns.
+- Interface: Consumivel define o contrato de uso.
+- Composição: Aventureiro cria e possui uma Mochila.
+- Polimorfismo: descrição dos diferentes tipos de itens
+  e utilização dos itens consumíveis.
+
 Suposições:
+
+- O peso é representado em quilogramas.
+- A vida é representada por números inteiros.
+- Os itens são identificados por códigos únicos
+  dentro da mochila.
+- Os dados são armazenados em memória.
+
 Casos demonstrados:
+
+- Inclusão dos três tipos de itens.
+- Recusa de item duplicado.
+- Recusa por excesso de peso.
+- Recuperação de vida.
+- Respeito ao limite máximo de vida.
+- Remoção da poção consumida.
+- Recusa de consumo de armas e relíquias.
+- Recusa de poção com vida cheia.
+- Descarte de item.
+- Consulta do peso total e espaço restante.
 
 EXERCÍCIO 4
 Requisitos:
-Modelagem e conceitos utilizados:
+
+- Representar escritório, armários e gavetas.
+- Representar documentos, equipamentos e papelaria.
+- Controlar a capacidade das gavetas.
+- Impedir códigos duplicados no escritório.
+- Permitir guardar, retirar e localizar itens.
+- Permitir transferências entre gavetas.
+- Preservar o item na origem se a transferência falhar.
+- Validar os valores monetários.
+- Exibir armários e gavetas, inclusive vazios.
+- Contabilizar itens por tipo.
+- Calcular o valor total do inventário.
+
+Justificativa da modelagem:
+
+Item será uma classe abstrata com os atributos comuns.
+Documento, Equipamento e Papelaria utilizarão herança.
+Escritorio, Armario e Gaveta utilizarão composição.
+O polimorfismo permitirá consultar as descrições
+e os valores dos diferentes tipos de itens.
+Escritorio controlará as operações do inventário.
+
 Suposições:
 Casos demonstrados:
 
