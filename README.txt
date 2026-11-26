@@ -124,14 +124,45 @@ Suposições:
 Casos demonstrados:
 
 EXERCÍCIO 2
+
 Requisitos:
-Modelagem e conceitos utilizados:
+- Representar filmes, séries e episódios.
+- Impedir episódios com números duplicados na série.
+- Calcular a duração de cada produção.
+- Controlar a classificação indicativa.
+- Respeitar o limite de tempo da maratona.
+- Impedir a inclusão de séries vazias.
+- Permitir inclusão, retirada e consulta de produções.
+
+Justificativa da modelagem:
+A classe abstrata Producao reunirá os atributos comuns.
+Filme e Serie utilizarão herança e polimorfismo.
+Serie utilizará composição para gerenciar seus episódios.
+Maratona controlará as regras da programação.
 Suposições:
 Casos demonstrados:
 
 EXERCÍCIO 3
+EXERCÍCIO 3 - A MOCHILA ANTES DA BATALHA FINAL
+
 Requisitos:
-Modelagem e conceitos utilizados:
+- Representar aventureiros e mochilas.
+- Representar poções, armas e relíquias.
+- Controlar o limite de peso.
+- Impedir itens duplicados.
+- Validar peso, recuperação, ataque e vida.
+- Permitir o consumo de poções.
+- Impedir recuperação acima da vida máxima.
+- Impedir consumo quando a vida estiver cheia.
+- Permitir descarte de itens.
+- Exibir peso total e espaço restante.
+
+Justificativa da modelagem:
+Item será uma classe abstrata.
+Pocao, Arma e Reliquia utilizarão herança.
+Aventureiro terá uma Mochila por composição.
+A interface Consumivel definirá o comportamento
+dos itens que podem ser consumidos.
 Suposições:
 Casos demonstrados:
 

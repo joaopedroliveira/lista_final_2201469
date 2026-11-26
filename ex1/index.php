@@ -1,12 +1,16 @@
 <?php
 
+declare(strict_types=1);
+
 require_once __DIR__ . '/vendor/autoload.php';
 
+// Importe aqui os tipos da sua solução com use.
 use App\Livro;
 use App\Jogo;
 use App\Pessoa;
 use App\Acervo;
 
+// Escreva aqui a demonstração solicitada no enunciado.
 $acervo = new Acervo();
 
 // Criando materiais
