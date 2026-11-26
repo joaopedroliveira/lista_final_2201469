@@ -18,4 +18,14 @@ class Documento extends Item
         return "Assunto: " . $this->assunto .
             " | Responsavel: " . $this->responsavel;
     }
+
+    public function getValor(): float
+    {
+        return 0.0;
+    }
+
+    public function getTipo(): string
+    {
+        return "Documento";
+    }
 }
