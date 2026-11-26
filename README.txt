@@ -1,9 +1,9 @@
 LISTA FINAL - PROGRAMAÇÃO ORIENTADA A OBJETOS
 2º BCC 2026 | PHP 8.4
 
-Aluno(a):
-RA:
-Turma:
+Aluno(a): João Pedro de Oliveira
+RA: 2201469
+Turma: BCC - C
 
 1. COMO COMEÇAR
 
@@ -106,26 +106,51 @@ Para cada exercício, preencha abaixo os requisitos identificados, uma breve
 justificativa da modelagem, as suposições adotadas e onde foram aplicados os
 conceitos de POO exigidos na lista. Registre também os casos demonstrados.
 
-EXERCÍCIO 1
+EXERCÍCIO 1 
+
 Requisitos:
+
 - Cadastrar livros, jogos e pessoas.
 - Controlar a disponibilidade dos materiais.
 - Limitar a dois empréstimos por pessoa.
 - Calcular prazos e multas conforme o material.
 - Realizar empréstimos e devoluções.
+- Consultar materiais disponíveis e empréstimos pendentes.
 
-Modelagem e conceitos utilizados:
-A classe abstrata Material reunirá os atributos comuns
-de livros e jogos. As classes Livro e Jogo utilizarão
-herança e polimorfismo para definir seus próprios
-prazos e valores de multa.
+Justificativa da modelagem:
+
+A classe abstrata Material reúne os atributos comuns de livros e jogos. As classes Livro e Jogo utilizam herança e polimorfismo para definir seus próprios prazos e valores de multa. A classe Emprestimo relaciona uma pessoa a um material, enquanto Acervo gerencia os cadastros e empréstimos.
+
+Conceitos utilizados:
+
+- Encapsulamento: proteção dos atributos por meio de modificadores de acesso.
+- Herança: Livro e Jogo herdam de Material.
+- Classe abstrata: Material define atributos e métodos comuns.
+- Polimorfismo: cálculo dos prazos e multas conforme o material.
 
 Suposições:
+
+- As datas são representadas por números inteiros.
+- Os materiais são identificados por códigos únicos.
+- As pessoas são identificadas pela matrícula.
+- Os dados são armazenados em memória.
+
 Casos demonstrados:
+
+- Cadastro de livros, jogos e pessoas.
+- Empréstimo de livro e jogo.
+- Recusa de empréstimo de material indisponível.
+- Recusa por atingir o limite de empréstimos.
+- Devolução com atraso e cobrança de multa.
+- Devolução sem atraso.
+- Consulta de materiais disponíveis.
+- Consulta de empréstimos pendentes.
+
 
 EXERCÍCIO 2
 
 Requisitos:
+
 - Representar filmes, séries e episódios.
 - Impedir episódios com números duplicados na série.
 - Calcular a duração de cada produção.
@@ -135,17 +160,41 @@ Requisitos:
 - Permitir inclusão, retirada e consulta de produções.
 
 Justificativa da modelagem:
-A classe abstrata Producao reunirá os atributos comuns.
-Filme e Serie utilizarão herança e polimorfismo.
-Serie utilizará composição para gerenciar seus episódios.
-Maratona controlará as regras da programação.
+
+A classe abstrata Producao reúne os atributos comuns. Filme e Serie utilizam herança e polimorfismo para calcular suas durações. Serie utiliza composição para criar e gerenciar seus episódios. Maratona controla as regras da programação.
+
+Conceitos utilizados:
+
+- Encapsulamento: atributos privados e métodos públicos.
+- Classe abstrata: Producao define os atributos e métodos comuns.
+- Herança: Filme e Serie herdam de Producao.
+- Composição: Serie cria e gerencia seus episódios.
+- Polimorfismo: cálculo da duração dos diferentes tipos de produção.
+
 Suposições:
+
+- A classificação indicativa livre é representada por zero.
+- As durações são representadas em minutos.
+- Os episódios cadastrados possuem duração positiva.
+- Os dados das produções não são alterados após a inclusão na maratona durante a simulação.
+- As produções são retiradas pelo próprio objeto.
+- Os dados são armazenados em memória.
+
 Casos demonstrados:
 
-EXERCÍCIO 3
-EXERCÍCIO 3 - A MOCHILA ANTES DA BATALHA FINAL
+- Inclusão de filme e série.
+- Recusa por classificação indicativa.
+- Recusa por falta de tempo.
+- Recusa de série vazia.
+- Recusa de episódio duplicado.
+- Retirada de produção e liberação de tempo.
+- Exibição da programação, duração total e minutos restantes.
+
+
+EXERCÍCIO 3 
 
 Requisitos:
+
 - Representar aventureiros e mochilas.
 - Representar poções, armas e relíquias.
 - Controlar o limite de peso.
@@ -158,11 +207,9 @@ Requisitos:
 - Exibir peso total e espaço restante.
 
 Justificativa da modelagem:
-Item será uma classe abstrata.
-Pocao, Arma e Reliquia utilizarão herança.
-Aventureiro terá uma Mochila por composição.
-A interface Consumivel definirá o comportamento
-dos itens que podem ser consumidos.
+
+Item é uma classe abstrata que reúne os atributos comuns. Pocao, Arma e Reliquia utilizam herança. Aventureiro possui uma Mochila por composição. A interface Consumivel define o comportamento dos itens que podem ser consumidos.
+
 Conceitos utilizados:
 
 - Encapsulamento: atributos privados e métodos públicos.
@@ -170,15 +217,14 @@ Conceitos utilizados:
 - Classe abstrata: Item define atributos e métodos comuns.
 - Interface: Consumivel define o contrato de uso.
 - Composição: Aventureiro cria e possui uma Mochila.
-- Polimorfismo: descrição dos diferentes tipos de itens
-  e utilização dos itens consumíveis.
+- Polimorfismo: descrição dos diferentes tipos de itens e utilização dos itens consumíveis.
 
 Suposições:
 
 - O peso é representado em quilogramas.
 - A vida é representada por números inteiros.
-- Os itens são identificados por códigos únicos
-  dentro da mochila.
+- Os itens são identificados por códigos únicos dentro da mochila.
+- O consumo de itens é realizado pelo método usarItem() da classe Aventureiro.
 - Os dados são armazenados em memória.
 
 Casos demonstrados:
@@ -194,7 +240,9 @@ Casos demonstrados:
 - Descarte de item.
 - Consulta do peso total e espaço restante.
 
-EXERCÍCIO 4
+
+EXERCÍCIO 4 
+
 Requisitos:
 
 - Representar escritório, armários e gavetas.
@@ -211,15 +259,38 @@ Requisitos:
 
 Justificativa da modelagem:
 
-Item será uma classe abstrata com os atributos comuns.
-Documento, Equipamento e Papelaria utilizarão herança.
-Escritorio, Armario e Gaveta utilizarão composição.
-O polimorfismo permitirá consultar as descrições
-e os valores dos diferentes tipos de itens.
-Escritorio controlará as operações do inventário.
+Item é uma classe abstrata com os atributos comuns. Documento, Equipamento e Papelaria utilizam herança. Escritorio e Armario utilizam composição para organizar armários e gavetas. O polimorfismo permite consultar as descrições e os valores dos diferentes tipos de itens. Escritorio controla as operações do inventário.
+
+Conceitos utilizados:
+
+- Encapsulamento: atributos privados e métodos públicos.
+- Herança: Documento, Equipamento e Papelaria herdam de Item.
+- Classe abstrata: Item reúne atributos e métodos comuns.
+- Composição: Escritorio cria armários e Armario cria gavetas.
+- Polimorfismo: os métodos getDetalhes(), getValor() e getTipo() possuem comportamentos específicos para cada tipo de item.
 
 Suposições:
+
+- Cada item ocupa uma posição na gaveta.
+- Documentos retornam valor zero para fins de auditoria.
+- Os identificadores das gavetas são únicos dentro de cada armário.
+- Transferências para a própria gaveta são recusadas.
+- As operações de inventário são realizadas pela classe Escritorio.
+- Os dados são armazenados em memória.
+
 Casos demonstrados:
+
+- Cadastro de armários e gavetas.
+- Inclusão dos três tipos de itens.
+- Recusa de código duplicado.
+- Transferência bem-sucedida.
+- Transferência recusada por falta de espaço.
+- Preservação do item na origem.
+- Localização de item pelo código.
+- Retirada de item.
+- Exibição de armários e gavetas vazios.
+- Contagem total e por tipo.
+- Cálculo do valor total do inventário.
 
 6. ENTREGA
 
